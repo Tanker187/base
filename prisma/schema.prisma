@@ -18,5 +18,5 @@ model Wallet {
   walletId       String @map("wallet_id") @db.VarChar(255)
   encryptedSeed  String @map("encrypted_seed") @db.Text
 
-  @@map("wallets")
+  @@map("cdp_wallets")
 }
