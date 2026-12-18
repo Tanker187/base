@@ -9,6 +9,8 @@ on:
 
 jobs:
   security-and-lockfile:
+    permissions:
+      contents: read
     name: Audit Lockfile & Secret Patterns
     runs-on: ubuntu-latest
     steps:

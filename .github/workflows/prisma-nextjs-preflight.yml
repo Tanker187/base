@@ -10,6 +10,8 @@ on:
 
 jobs:
   preflight:
+    permissions:
+      contents: read
     name: Typecheck, Prisma Generate & Build
     runs-on: ubuntu-latest
     steps:

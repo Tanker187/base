@@ -3,7 +3,8 @@ import { Wallet } from '@coinbase/coinbase-sdk';
 import { NextResponse } from 'next/server';
 import '@/lib/server/coinbase';
 
-export async function POST(request: Request, { params }: { params: { walletId: string, addressId: string } }) {
+export async function POST(request: Request, context: { params: Promise<{ walletId: string; addressId: string }> }) {
+    const params = await context.params;
     try {
         const body = await request.json();
         const { destination_address, amount, asset } = body;

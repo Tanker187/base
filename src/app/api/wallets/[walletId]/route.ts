@@ -10,7 +10,8 @@ export interface WalletResponse {
   balances: Record<string, number>;
 } 
 
-export async function GET(request: Request, { params }: { params: { walletId: string } }) {
+export async function GET(request: Request, context: { params: Promise<{ walletId: string }> }) {
+  const params = await context.params;
   let walletResponse: WalletResponse;
   try {
     const walletId = params.walletId;
