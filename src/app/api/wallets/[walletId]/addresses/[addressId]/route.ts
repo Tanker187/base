@@ -12,8 +12,9 @@ export interface AddressResponse {
 
 export async function GET(
   request: Request,
-  { params }: { params: { walletId: string; addressId: string } }
+  context: { params: Promise<{ walletId: string; addressId: string }> }
 ) {
+  const params = await context.params;
   let addressResponse: AddressResponse;
   try {
     const { walletId, addressId } = params;
@@ -45,8 +46,9 @@ export async function GET(
 
 export async function POST(
   request: Request,
-  { params }: { params: { walletId: string; addressId: string } }
+  context: { params: Promise<{ walletId: string; addressId: string }> }
 ) {
+  const params = await context.params;
   try {
     const { walletId, addressId } = params;
 
