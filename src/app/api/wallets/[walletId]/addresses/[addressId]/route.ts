@@ -1,3 +1,5 @@
+export const dynamic = 'force-dynamic';
+
 import { NextResponse } from 'next/server';
 import { Wallet, WalletAddress } from '@coinbase/coinbase-sdk';
 import  '@/lib/server/coinbase';
