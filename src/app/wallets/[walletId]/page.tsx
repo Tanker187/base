@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import Link from "next/link";
+import { useParams } from "next/navigation";
 import { ArrowLeft, Wallet, ChevronLeft, ChevronRight } from "lucide-react";
 import { Card, CardBody, CardHeader, Table, TableHeader, TableColumn, TableBody, TableRow, TableCell, Button, Spinner, Dropdown, DropdownTrigger, DropdownMenu, DropdownItem } from "@nextui-org/react";
 import { formatNetworkId } from '@/utils/stringUtils';
@@ -17,7 +18,8 @@ export type Wallet = {
 
 const BALANCES_PER_PAGE_OPTIONS = [5, 10, 20, 50];
 
-export default function WalletPage({ params }: { params: { walletId: string } }) {
+export default function WalletPage() {
+  const params = useParams<{ walletId: string }>();
   const [wallet, setWallet] = useState<Wallet | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);

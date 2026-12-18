@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useState } from 'react';
 import Link from "next/link";
+import { useParams } from "next/navigation";
 import { ArrowLeft, CreditCard, ChevronLeft, ChevronRight } from "lucide-react";
 import { Card, CardBody, CardHeader, Table, TableHeader, TableColumn, TableBody, TableRow, TableCell, Button, Spinner, Dropdown, DropdownTrigger, DropdownMenu, DropdownItem, Tooltip } from "@nextui-org/react";
 import { AddressResponse } from '@/app/api/wallets/[walletId]/addresses/[addressId]/route';
@@ -10,7 +11,8 @@ import { getOnrampBuyUrl, FundButton } from '@coinbase/onchainkit/fund';
 
 const BALANCES_PER_PAGE_OPTIONS = [5, 10, 20, 50];
 
-export default function AddressPage({ params }: { params: { walletId: string, addressId: string } }) {
+export default function AddressPage() {
+  const params = useParams<{ walletId: string; addressId: string }>();
   const [address, setAddress] = useState<AddressResponse | null>(null);
   const [addressLoading, setAddressLoading] = useState(true);
   const [faucetLoading, setFaucetLoading] = useState(false);
